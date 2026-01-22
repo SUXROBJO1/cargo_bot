@@ -596,6 +596,7 @@ async def notes_get(message: Message, state: FSMContext):
 
         await state.clear()
 
+        no_notes = "Yo'q"
         await message.answer(
             "✅ Yuk saqlandi!\n\n"
             f"🆔 Mahsulot ID: <b>{shipment_id}</b>\n"
@@ -605,7 +606,7 @@ async def notes_get(message: Message, state: FSMContext):
             f"📥 Qabul qiluvchi: {receiver_name}\n"
             f"📍 Manzil: {receiver_address}\n"
             f"💳 Tulov: {payment_status}\n"
-            f"📝 Izohlar: {notes or 'Yo\'q'}\n\n"
+            f"📝 Izohlar: {notes or no_notes}\n\n"
             "ID ni yo'qotmang.",
             parse_mode="HTML",
             reply_markup=kb_main()
