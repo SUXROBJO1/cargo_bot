@@ -1,0 +1,14 @@
+services:
+  - type: worker
+    name: cargo-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        scope: all
+      - key: ADMIN_ID
+        scope: all
+      - key: GROUP_ID
+        scope: all
